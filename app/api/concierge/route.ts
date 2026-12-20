@@ -45,7 +45,7 @@ const REQUIRED_FIELDS = [
 ] as const satisfies readonly BookingField[];
 
 const DEFAULT_OLLAMA_BASE_URL = "http://127.0.0.1:11434";
-const DEFAULT_OLLAMA_MODEL = "llama3.2:latest";
+const DEFAULT_OLLAMA_MODEL = "gemma4:12b";
 
 export async function POST(req: Request) {
   try {
@@ -127,10 +127,11 @@ async function askOllamaConcierge(
     headers: {
       "Content-Type": "application/json",
     },
-    signal: AbortSignal.timeout(30_000),
+    signal: AbortSignal.timeout(60_000),
     body: JSON.stringify({
       model,
       stream: false,
+      think: false,
       format: "json",
       options: {
         temperature: 0.1,

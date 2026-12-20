@@ -38,9 +38,9 @@ AI Frontdesk is a local-first Next.js voice concierge for ski rental bookings. I
 
 3. Update `DATABASE_URL` with your local PostgreSQL password.
 
-4. Make sure Ollama is running locally:
-
-   `ollama serve`
+4. Start an up-to-date Ollama app or run `ollama serve`. In a separate terminal,
+   download Gemma 4 12B once with `ollama pull gemma4:12b`. If you already have
+   a `.env.local` file, set `OLLAMA_MODEL=gemma4:12b` there and restart the app.
 
 5. Start or update the bookings database:
 
@@ -69,7 +69,7 @@ Open [http://localhost:3000](http://localhost:3000).
 : Ollama server URL. Defaults to `http://127.0.0.1:11434`.
 
 `OLLAMA_MODEL`
-: Ollama model name. Defaults to `llama3.2:latest`.
+: Ollama model name. Defaults to `gemma4:12b`.
 
 ## Notes
 
